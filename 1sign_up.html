@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>sign up</title>
+ <style>
+body{
+  margin: 0px;
+  padding: 0px;
+ background-color:#78930C;
+ }
+
+  #container {
+   margin:250px 90px;
+   padding: 20px;
+   height: 70vw;
+   width:80vw;
+   background-color:#82896A;
+   border-radius:44px;
+   
+  }
+  .name{
+   padding:10px;
+   margin:5px;
+   display:flex;
+  }
+  .row{
+   display:flex;
+   padding: 30px;
+  }
+  #hading{
+   text-align: center;
+   background:linear-gradient(to top, yellow, green) ;
+   font-size: 33px;
+   border-radius:5px;
+   padding:9px;
+  }
+  #mail{
+   margin-top:30px;
+   margin-left: 40px;
+  }
+  #email{
+   padding:5px;
+  }
+  form{
+   font-size: 27px;
+  }
+  input{
+   border-radius:7px;
+   border:none;
+  }
+  
+  #pass{
+   display:flex;
+   margin-top:33px;
+  }
+  #password {
+   padding: 5px;
+  }
+  
+  #checkbox {
+   font-size:26px;
+  }
+ #mradio{
+  margin-top:29px;
+  padding: 20px;
+ }
+  #button{
+   margin-top:20px;
+   padding: 10px;
+   width:170px;
+   font-size: 35px;
+   border-radius: 28px;
+   margin-left: 50%;
+   border:none;
+  }
+ </style>
+</head>
+<body>
+ <div id="container">
+<h1 id="hading">sign up now</h1><hr class="h">
+  <form><div class="name">
+   <div class="row">
+   <label for="first_name">first name</label> 
+  <input type="text" id="first_name" placeholder="first name">
+   </div>
+  <div class="row">
+  <label for="last_name">last name</label>   
+  <input type="text" id="last_name" placeholder="last name">
+   </div> 
+ </div> 
+   
+   <div id="mail">
+    <label for="email">email</label>
+    <input type="email" id="email" value="@email.com" placeholder="email">
+   </div>
+   
+   <div id="pass">
+    <div class="pas">
+         <label for="password">password</label>
+    <input type="password" id="password" placeholder="password">
+    </div>
+  
+    <label for="confirm_password">confirm password</label>
+    <input type="password" id="confirm_password" placeholder="confirm password">
+   </div>
+   </form>
+   <div id="check">
+    <label for="checkbox" id="checkbox">I accepted the terms of use & privacy policy</label>
+   <input type="checkbox" name="radio" id="checkbox" />
+   </div>
+   <button type="submit" id="button">sign up</button>
+ </div>
+ <script>
+document.getElementById("button").onclick = function (e) {
+  e.preventDefault(); // form submit roko
+let first = document.getElementById("first_name").value.trim();
+
+let last = document.getElementById("last_name").value.trim();
+
+let email = document.getElementById("email").value.trim();
+
+let pass = document.getElementById("password").value.trim();
+
+ let confirm = document.getElementById("confirm_password").value.trim();
+
+  let check = document.querySelector("#check input[type='checkbox']");
+
+  // Message box create / reuse
+  let msg = document.getElementById("msg");
+  if (!msg) {
+    msg = document.createElement("div");
+    msg.id = "msg";
+    msg.style.marginTop = "10px";
+    msg.style.fontWeight = "bold";
+    document.getElementById("container").appendChild(msg);
+  }
+
+  // Field empty check
+  if (first === "" && last === "" && email === "" && pass === "" && confirm === "") {
+    msg.style.color = "red";
+    msg.textContent = "All fields are required!";
+    return;
+  }
+
+  // Password match check
+  if (pass !== confirm) {
+    msg.style.color = "red";
+    msg.textContent = "Passwords do not match!";
+    return;
+  }
+
+  // Checkbox check
+  if (!check.checked) {
+    msg.style.color = "red";
+    msg.textContent = "You must accept the terms!";
+    return;
+  }
+
+  // Success
+  msg.style.color = "green";
+  msg.textContent = "Sign up successful!";
+};
+ </script>
+</body>
+</html>
